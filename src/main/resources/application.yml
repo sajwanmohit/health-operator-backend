@@ -86,14 +86,8 @@ management:
       endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}
 
 jwt:
-  public-key: |
-    -----BEGIN PUBLIC KEY-----
-    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVcakGj9iJ1x3Fq2L0pN
-    -----END PUBLIC KEY-----
-  private-key: |
-    -----BEGIN PRIVATE KEY-----
-    MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDBVxqQaP2InXHc
-    -----END PRIVATE KEY-----
+  access-token-expiration: 900
+  refresh-token-expiration: 604800
 
 operator:
   namespace: ${OPERATOR_NAMESPACE:default}

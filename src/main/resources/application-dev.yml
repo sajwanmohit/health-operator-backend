@@ -39,14 +39,8 @@ spring:
     listener:
       auto-startup: false
 jwt:
-  public-key: |
-    -----BEGIN PUBLIC KEY-----
-    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVcakGj9iJ1x3Fq2L0pN
-    -----END PUBLIC KEY-----
-  private-key: |
-    -----BEGIN PRIVATE KEY-----
-    MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDBVxqQaP2InXHc
-    -----END PRIVATE KEY-----
+  access-token-expiration: 86400
+  refresh-token-expiration: 2592000
 
 operator:
   namespace: default
