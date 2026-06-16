@@ -1,0 +1,76 @@
+server:
+  port: 8080
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.OAuth2ResourceServerAutoConfiguration
+  datasource:
+    url: jdbc:h2:mem:health_operator;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 0
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+    listener:
+      auto-startup: false
+jwt:
+  public-key: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVcakGj9iJ1x3Fq2L0pN
+    -----END PUBLIC KEY-----
+  private-key: |
+    -----BEGIN PRIVATE KEY-----
+    MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDBVxqQaP2InXHc
+    -----END PRIVATE KEY-----
+
+operator:
+  namespace: default
+  reconciliation-interval-seconds: 30
+  scaling:
+    cooldown-seconds: 120
+    max-scale-up-rate-per-minute: 10
+    min-replicas: 1
+    max-replicas: 100
+    cpu-scale-up-threshold: 75
+    memory-scale-up-threshold: 80
+    cpu-scale-down-threshold: 30
+    memory-scale-down-threshold: 40
+  health:
+    cpu-weight: 0.20
+    memory-weight: 0.20
+    restart-weight: 0.20
+    probe-weight: 0.20
+    error-rate-weight: 0.10
+    latency-weight: 0.10
+
+logging:
+  level:
+    com.k8s.healthoperator: DEBUG
+    io.javaoperatorsdk: WARN
+    io.fabric8: WARN
+    org.hibernate.SQL: DEBUG
